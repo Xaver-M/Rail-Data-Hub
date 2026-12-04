@@ -63,6 +63,10 @@ CRAWLER_REGISTRY = {
     "renfe":          ("crawlers.renfe.renfe_crawler",                   "RenfeCrawler",         BOOKING_HORIZONS),
     # headed Playwright, fills the ebilet.intercity.pl search form, reads the page's responses
     "pkp_intercity":  ("crawlers.pkp_intercity.pkp_intercity_crawler",   "PKPIntercityCrawler",  BOOKING_HORIZONS),
+    # headed Playwright, reads the responses of the normal b-europe.com result page
+    "sncb":           ("crawlers.sncb.sncb_crawler",                     "SNCBCrawler",          BOOKING_HORIZONS),
+    # headed Playwright, reads the responses of the normal westbahn.at ticket shop result page
+    "westbahn":       ("crawlers.westbahn.westbahn_crawler",             "WestbahnCrawler",      BOOKING_HORIZONS),
     # own routes/horizons from config/flight_routes.py
     "google_flights": ("crawlers.google_flights.google_flights_crawler", "GoogleFlightsCrawler", None),
 }
@@ -84,6 +88,8 @@ DEFAULT_VM_CRAWLERS = [
     "sj",
     "renfe",
     "pkp_intercity",
+    "sncb",
+    "westbahn",
     "google_flights",
 ]
 

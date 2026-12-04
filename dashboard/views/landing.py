@@ -40,6 +40,10 @@ _OPERATOR_META = {
                       "type": {"en": "High-speed", "de": "High-Speed"}},
     "pkp_intercity": {"flag": "🇵🇱", "country": {"en": "Poland", "de": "Polen"},
                       "type": {"en": "Long-distance rail", "de": "Fernbahn"}},
+    "sncb":         {"flag": "🇧🇪", "country": {"en": "Belgium", "de": "Belgien"},
+                      "type": {"en": "Long-distance rail", "de": "Fernbahn"}},
+    "westbahn":     {"flag": "🇦🇹", "country": {"en": "Austria", "de": "Österreich"},
+                      "type": {"en": "Long-distance rail", "de": "Fernbahn"}},
 }
 
 _HORIZONS = [90, 60, 45, 30, 21, 14, 10, 7, 6, 5, 4, 3, 2, 1]

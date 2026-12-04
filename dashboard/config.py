@@ -9,6 +9,7 @@ OPERATOR_COLORS = {
     "trenitalia": "#ffb547", "italo": "#ff4f4f", "ouigo_es": "#b47fff", "ouigo_fr": "#ff6eb4",
     "flixbus": "#18a04b", "ceske-drahy": "#003f87", "db_parsebot": "#f01414", "eurostar": "#1b2e5a",
     "european_sleeper": "#5b1f3f", "sj": "#00a54f", "renfe": "#8a1a5b", "pkp_intercity": "#1b2a5b",
+    "sncb": "#0069b4", "westbahn": "#00843d",
     # airlines (Google Flights, rail-vs-air view only)
     "ita_airways": "#1f4e9c", "aeroitalia": "#7a2e8e", "iberia": "#c8102e", "vueling": "#e6b800",
     "air_europa": "#0a3d91", "air_france": "#5b7db1", "transavia": "#00a651", "easyjet": "#ff6600",
@@ -30,6 +31,7 @@ OPERATOR_LABELS = {
     "trenitalia": "Trenitalia", "italo": "Italo", "ouigo_es": "Ouigo ES", "ouigo_fr": "Ouigo FR",
     "flixbus": "Flixbus", "ceske-drahy": "České dráhy", "db_parsebot": "DB (ParseBot)", "eurostar": "Eurostar",
     "european_sleeper": "European Sleeper", "sj": "SJ", "renfe": "Renfe", "pkp_intercity": "PKP Intercity",
+    "sncb": "SNCB / NMBS", "westbahn": "WESTbahn",
     "ita_airways": "ITA Airways", "aeroitalia": "Aeroitalia", "iberia": "Iberia", "vueling": "Vueling",
     "air_europa": "Air Europa", "air_france": "Air France", "transavia": "Transavia", "easyjet": "easyJet",
     "ryanair": "Ryanair", "volotea": "Volotea", "austrian": "Austrian", "british_airways": "British Airways",

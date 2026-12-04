@@ -1203,15 +1203,15 @@ ROUTES = [
     Route(
         origin=AMSTERDAM,
         destination=BRUSSELS,
-        operators=["eurostar"],
-        description="Amsterdam-Brussels (Eurostar)",
+        operators=["eurostar", "sncb"],
+        description="Amsterdam-Brussels (Eurostar, SNCB EC Direct)",
         route_id="amsterdam-brussels"
     ),
     Route(
         origin=BRUSSELS,
         destination=AMSTERDAM,
-        operators=["eurostar"],
-        description="Brussels-Amsterdam (Eurostar)",
+        operators=["eurostar", "sncb"],
+        description="Brussels-Amsterdam (Eurostar, SNCB EC Direct)",
         route_id="brussels-amsterdam"
     ),
     Route(
@@ -1282,15 +1282,15 @@ ROUTES = [
     Route(
         origin=MUNICH,
         destination=VIENNA,
-        operators=["db", "oebb"],
-        description="Munich-Vienna (DB vs. OeBB)",
+        operators=["db", "oebb", "westbahn"],
+        description="Munich-Vienna (DB vs. OeBB vs. WESTbahn)",
         route_id="munich-vienna"
     ),
     Route(
         origin=VIENNA,
         destination=MUNICH,
-        operators=["db", "oebb"],
-        description="Vienna-Munich (DB vs. OeBB)",
+        operators=["db", "oebb", "westbahn"],
+        description="Vienna-Munich (DB vs. OeBB vs. WESTbahn)",
         route_id="vienna-munich"
     ),
 
