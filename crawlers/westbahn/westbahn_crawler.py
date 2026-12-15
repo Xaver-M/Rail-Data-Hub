@@ -4,9 +4,9 @@ WESTbahn Crawler - prices from the normal westbahn.at ticket shop (Vienna-Munich
 A real (headed) Chromium opens the public result page of the ticket shop for each
 route x date, exactly like a visitor who searched on westbahn.at:
     https://westbahn.at/ticketshop/ticket-buchen/from/<from>/to/<to>/?tv=a&do=<date>
-The page itself requests its timetable (timetable/get-timetable); the crawler only
-reads that response (no own API calls). On the VM the browser runs under xvfb-run,
-like Italo/Eurostar/SJ.
+The page itself requests its timetable (since 11.12.2026: api/v2/itineraries, before:
+timetable/get-timetable); the crawler only reads that response (no own API calls).
+On the VM the browser runs under xvfb-run, like Italo/Eurostar/SJ.
 
 - WESTbahn serves Vienna at Wien Westbahnhof (Wien Hbf is not offered for Munich);
   records keep the route's station names (Wien Hbf / München Hbf) so they line up
@@ -35,7 +35,8 @@ from config.routes import Route
 
 
 RESULT_URL = "https://westbahn.at/ticketshop/ticket-buchen/from/{origin}/to/{destination}/"
-TIMETABLE_PATH = "/timetable/get-timetable"
+# the page's timetable request; the shop switched from the first to the second on 11.12.2026
+TIMETABLE_PATHS = ("/api/v2/itineraries", "/timetable/get-timetable")
 
 # WESTbahn station slug (used in the shop URL) per Station.name in config/routes.py
 WESTBAHN_STATIONS = {
@@ -66,7 +67,7 @@ class WestbahnCrawler(BaseCrawler):
         self.logger.info("WESTbahn crawler ready (Playwright)")
 
     def _on_response(self, resp):
-        if TIMETABLE_PATH in resp.url and "type=booking" in resp.url and resp.status == 200:
+        if any(p in resp.url for p in TIMETABLE_PATHS) and "type=booking" in resp.url and resp.status == 200:
             try:
                 self.timetables.append((resp.url, resp.json()))
             except Exception:
@@ -96,7 +97,8 @@ class WestbahnCrawler(BaseCrawler):
             try:
                 self.page.goto(page_url, wait_until="domcontentloaded", timeout=60000)
                 body = self._wait_for_timetable(params["date"])
-                if not body.get("success"):
+                # old format carries success=true, the new one just data + pagination
+                if not body.get("success") and not isinstance(body.get("data"), list):
                     raise Exception(f"Timetable not successful: {str(body)[:200]}")
                 return body
             except Exception as e:
@@ -126,15 +128,35 @@ class WestbahnCrawler(BaseCrawler):
         raise Exception("No timetable response from the page")
 
     @staticmethod
-    def _to_datetime(value: str) -> datetime:
-        return datetime.fromisoformat(value).replace(tzinfo=TZ)
+    def _to_datetime(value) -> datetime:
+        if isinstance(value, dict):          # new format: {"scheduled": ISO with offset, "expected": ...}
+            value = value["scheduled"]
+        dt = datetime.fromisoformat(value)
+        return dt if dt.tzinfo else dt.replace(tzinfo=TZ)
 
     def parse(self, response: dict, route: Route = None) -> list[dict]:
         records = []
         origin_id = WESTBAHN_STATIONS.get(route.origin.name) if route else None
         dest_id = WESTBAHN_STATIONS.get(route.destination.name) if route else None
 
-        for train in response.get("data") or []:
+        for itin in response.get("data") or []:
+            if "legs" not in itin:
+                train = itin                 # old format: one flat train per entry
+            else:
+                legs = itin.get("legs") or []
+                # direct trains only, and only if the train really stops at the requested station
+                if len(legs) != 1 or itin.get("transfers") or legs[0].get("stid2") != itin.get("stid2"):
+                    continue
+                leg = legs[0]
+                train = {
+                    "departure":      itin["departure"],
+                    "arrival":        itin["arrival"],
+                    "prices":         leg.get("prices"),
+                    "seatsAvailable": leg.get("seats_available"),
+                    "trainnr":        (leg.get("train") or {}).get("number"),
+                    "stid1":          itin.get("stid1"),
+                    "stid2":          itin.get("stid2"),
+                }
             prices = [p for p in train.get("prices") or [] if p.get("available") and p.get("price")]
             if not prices:
                 continue     # no stop at the requested station (Stuttgart trains) or sold out
