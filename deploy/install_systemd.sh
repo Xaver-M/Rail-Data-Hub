@@ -48,6 +48,9 @@ sudo tee /etc/systemd/system/rdh-crawlers.service > /dev/null <<EOF
 Description=Rail Data Hub - daily crawler run
 After=network-online.target docker.service
 Wants=network-online.target
+# health check + mail after every run, also after a failure or the time limit
+OnSuccess=rdh-health.service
+OnFailure=rdh-health.service
 
 [Service]
 Type=oneshot
@@ -56,8 +59,25 @@ WorkingDirectory=$REPO_DIR
 Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONIOENCODING=utf-8
 ExecStart=$XVFB_RUN -a $PYTHON $REPO_DIR/scheduler/run_crawlers.py
-TimeoutStartSec=5h
+# a normal run takes ~4.5 h; 5 h cut off Google Flights (last crawler) in 12/2026
+TimeoutStartSec=8h
 Nice=5
+EOF
+
+# ── Health check (mails problems, see scheduler/health_check.py) ──
+sudo tee /etc/systemd/system/rdh-health.service > /dev/null <<EOF
+[Unit]
+Description=Rail Data Hub - check the daily crawler run and mail problems
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+User=$RUN_USER
+WorkingDirectory=$REPO_DIR
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=$PYTHON $REPO_DIR/scheduler/health_check.py
+TimeoutStartSec=15min
 EOF
 
 # ── Timer (daily 10:00 UTC, catch up missed runs) ────────────
