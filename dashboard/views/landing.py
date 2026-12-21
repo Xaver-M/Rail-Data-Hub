@@ -44,6 +44,8 @@ _OPERATOR_META = {
                       "type": {"en": "Long-distance rail", "de": "Fernbahn"}},
     "westbahn":     {"flag": "🇦🇹", "country": {"en": "Austria", "de": "Österreich"},
                       "type": {"en": "Long-distance rail", "de": "Fernbahn"}},
+    "mav":          {"flag": "🇭🇺", "country": {"en": "Hungary", "de": "Ungarn"},
+                      "type": {"en": "Long-distance rail", "de": "Fernbahn"}},
 }
 
 _HORIZONS = [90, 60, 45, 30, 21, 14, 10, 7, 6, 5, 4, 3, 2, 1]

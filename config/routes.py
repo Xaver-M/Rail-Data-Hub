@@ -594,6 +594,12 @@ WROCLAW = Station(
     regiojet_station_id="7691639003",
 )
 
+# ── Romania ───────────────────────────────────────────────────
+
+BUCHAREST = Station(
+    name="Bucureşti Nord",          # spelling as on jegy.mav.hu (cedilla ş)
+)
+
 # ── Slovakia ──────────────────────────────────────────────────
 
 BRATISLAVA = Station(
@@ -1275,6 +1281,22 @@ ROUTES = [
         operators=["pkp_intercity"],
         description="Warsaw-Berlin (PKP Intercity)",
         route_id="warsaw-berlin"
+    ),
+
+    # ── MÁV: Budapest–Bucharest (direct trains, mostly night trains) ──
+    Route(
+        origin=BUDAPEST,
+        destination=BUCHAREST,
+        operators=["mav"],
+        description="Budapest-Bucharest (MÁV)",
+        route_id="budapest-bucharest"
+    ),
+    Route(
+        origin=BUCHAREST,
+        destination=BUDAPEST,
+        operators=["mav"],
+        description="Bucharest-Budapest (MÁV)",
+        route_id="bucharest-budapest"
     ),
 
     # ── International ──────────────────────────────────────────

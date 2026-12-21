@@ -67,6 +67,8 @@ CRAWLER_REGISTRY = {
     "sncb":           ("crawlers.sncb.sncb_crawler",                     "SNCBCrawler",          BOOKING_HORIZONS),
     # headed Playwright, reads the responses of the normal westbahn.at ticket shop result page
     "westbahn":       ("crawlers.westbahn.westbahn_crawler",             "WestbahnCrawler",      BOOKING_HORIZONS),
+    # headed Playwright, fills the jegy.mav.hu detailed search form, reads the page's responses
+    "mav":            ("crawlers.mav.mav_crawler",                       "MAVCrawler",           BOOKING_HORIZONS),
     # own routes/horizons from config/flight_routes.py
     "google_flights": ("crawlers.google_flights.google_flights_crawler", "GoogleFlightsCrawler", None),
 }
@@ -90,6 +92,7 @@ DEFAULT_VM_CRAWLERS = [
     "pkp_intercity",
     "sncb",
     "westbahn",
+    "mav",
     "google_flights",
 ]
 

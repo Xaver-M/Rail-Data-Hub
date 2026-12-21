@@ -8,9 +8,9 @@
 
 ## Overview
 
-Rail Data Hub systematically crawls ticket prices from 17 European rail and bus sources across 208 routes, storing all observations in a TimescaleDB time-series database. Since October 2026, flight prices on 48 corridors are collected as well (Google Flights) for a rail-vs-air comparison. A Streamlit dashboard enables interactive analysis of pricing dynamics, booking horizon effects, cross-operator and cross-mode comparisons, plus a data export.
+Rail Data Hub systematically crawls ticket prices from 18 European rail and bus sources across 210 routes, storing all observations in a TimescaleDB time-series database. Since October 2026, flight prices on 48 corridors are collected as well (Google Flights) for a rail-vs-air comparison. A Streamlit dashboard enables interactive analysis of pricing dynamics, booking horizon effects, cross-operator and cross-mode comparisons, plus a data export.
 
-The routes cover Germany, Italy, France, Spain, Austria, Switzerland, the Netherlands, Belgium, the Czech Republic, Slovakia, Hungary, Poland, the United Kingdom, Sweden and Norway. Prices are collected at 14 discrete booking horizons (1–90 days before departure) every day at 10:00 UTC.
+The routes cover Germany, Italy, France, Spain, Austria, Switzerland, the Netherlands, Belgium, the Czech Republic, Slovakia, Hungary, Romania, Poland, the United Kingdom, Sweden and Norway. Prices are collected at 14 discrete booking horizons (1–90 days before departure) every day at 10:00 UTC.
 
 ---
 
@@ -35,6 +35,7 @@ The routes cover Germany, Italy, France, Spain, Austria, Switzerland, the Nether
 | PKP Intercity | 🇵🇱 🇩🇪 | Long-distance rail | Playwright, fills the normal ebilet.intercity.pl search form (headed, under xvfb on the VM); Berlin–Warsaw |
 | SNCB / NMBS | 🇧🇪 🇳🇱 | Long-distance rail | Playwright, reads the normal b-europe.com result pages (headed, under xvfb on the VM); Eurocity Direct Brussels–Amsterdam (currently with a change at Schiphol, stored as not direct) |
 | WESTbahn | 🇦🇹 🇩🇪 | Long-distance rail | Playwright, reads the normal westbahn.at ticket shop (headed, under xvfb on the VM); Vienna Westbahnhof–Munich |
+| MÁV | 🇭🇺 🇷🇴 | Long-distance rail | Playwright, fills the normal jegy.mav.hu detailed search form (headed, under xvfb on the VM); Budapest–Bucharest, direct trains |
 | Google Flights | ✈️ Europe | Flights (intermodal comparison) | Google Flights, 48 corridors |
 
 ### Flight corridors
